@@ -640,14 +640,14 @@ impl eframe::App for GaugesApp {
             Color32::from_rgb(14, 18, 32)
         };
         let frame = if expanded {
-            egui::Frame::none().fill(expanded_fill).inner_margin(egui::Margin {
+            egui::Frame::NONE.fill(expanded_fill).inner_margin(egui::Margin {
                 left: self.layout.w(12.0).round() as i8,
                 right: self.layout.w(12.0).round() as i8,
                 top: 0,
                 bottom: self.layout.h(12.0).round() as i8,
             })
         } else {
-            egui::Frame::none().fill(Color32::TRANSPARENT)
+            egui::Frame::NONE.fill(Color32::TRANSPARENT)
         };
         let mut drew_expanded = false;
         let mut mini_action = ui_mini::MiniAction::None;
@@ -706,11 +706,11 @@ impl eframe::App for GaugesApp {
             let close = ctx.show_viewport_immediate(egui::ViewportId::from_hash_of("about"), builder, |child_ctx, _class| {
                 if child_ctx.input(|i| i.viewport().close_requested()) { return true; }
                 egui::CentralPanel::default()
-                    .frame(egui::Frame::none().fill(Color32::from_rgb(220, 220, 220)).inner_margin(egui::Margin::same(16)))
+                    .frame(egui::Frame::NONE.fill(Color32::from_rgb(220, 220, 220)).inner_margin(egui::Margin::same(16)))
                     .show(child_ctx, |ui| {
                         let btn_h = 48.0;
                         egui::ScrollArea::vertical()
-                            .id_source("about_text")
+                            .id_salt("about_text")
                             .max_height((ui.available_height() - btn_h).max(60.0))
                             .show(ui, |ui| {
                                 ui.vertical_centered(|ui| {

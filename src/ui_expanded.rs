@@ -1190,9 +1190,9 @@ pub(crate) fn ease_rects(
 }
 
 fn pill_frame(layout: &AppLayout, highlighted: bool) -> Frame {
-    let frame = Frame::none()
+    let frame = Frame::NONE
         .fill(Color32::from_rgb(30, 36, 55))
-        .rounding(999.0)
+        .corner_radius(999.0)
         .inner_margin(Margin::same((layout.f(6.0)).round() as i8));
     if highlighted {
         frame.stroke(Stroke::new(layout.f(1.5), Color32::from_rgb(46, 204, 113)))
@@ -1245,7 +1245,7 @@ fn draw_battery_icon(ui: &mut Ui, battery: &crate::metrics::BatteryInfo, layout:
         egui::pos2(body.right() + layout.w(3.0), body.center().y + layout.h(3.0)),
     );
     if pct < 25.0 {
-        let on = ((ui.ctx().input(|i| i.time) * 2.0) as i64 % 2 == 0);
+        let on = (ui.ctx().input(|i| i.time) * 2.0) as i64 % 2 == 0;
         ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
         if on {
             painter.rect_filled(body, layout.f(3.0), color);
